@@ -1,0 +1,61 @@
+name: agent-testers
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Direct URL of the APK to test"
+        required: true
+      app_package:
+        description: "Android package name, e.g. com.fuloosi.app"
+        required: true
+      max_steps:
+        description: "Max actions per tester"
+        default: "60"
+
+jobs:
+  personas:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.load.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: load
+        run: |
+          echo "matrix=$(python3 -c "import json;print(json.dumps(json.load(open('personas/personas.json'))['personas']))")" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: personas
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        persona: ${{ fromJSON(needs.personas.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK
+        run: curl -L --fail -o app.apk "${{ inputs.apk_url }}"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run tester on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.persona.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.persona.device }}
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb install -r app.apk
+            export PERSONA_JSON='${{ toJSON(matrix.persona) }}' APP_PACKAGE='${{ inputs.app_package }}' MAX_STEPS='${{ inputs.max_steps }}' MODEL_API_KEY='${{ secrets.MODEL_API_KEY }}'
+            if [ -n "$MODEL_API_KEY" ]; then python3 agent/tester.py; else python3 agent/crawler.py; fi
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.persona.id }}
+          path: reports/
