@@ -1,0 +1,116 @@
+{
+ "personas": [
+  {
+   "api": 34,
+   "brief": "Egyptian Arabic user, right-to-left. Use the app like a new user and report any RTL, translation, crowding or clipping problem.",
+   "device": "pixel_7",
+   "font_scale": 1.0,
+   "id": "ar-rtl-phone",
+   "locale": "ar-EG"
+  },
+  {
+   "api": 33,
+   "brief": "Arabic user with large system font. Report text clipping, overlap and unreachable buttons.",
+   "device": "pixel_6a",
+   "font_scale": 1.3,
+   "id": "ar-large-font",
+   "locale": "ar-EG"
+  },
+  {
+   "api": 31,
+   "brief": "English user on a small old phone. Report layout breakage and slow or broken flows.",
+   "device": "pixel_4a",
+   "font_scale": 1.0,
+   "id": "en-small-phone",
+   "locale": "en-US"
+  },
+  {
+   "api": 34,
+   "brief": "English user with large font and display zoom. Report clipping and overlap.",
+   "device": "pixel_7",
+   "font_scale": 1.3,
+   "id": "en-large-font",
+   "locale": "en-US"
+  },
+  {
+   "api": 34,
+   "brief": "Arabic tablet user. Report wasted space, stretched layouts and RTL problems.",
+   "device": "pixel_tablet",
+   "font_scale": 1.0,
+   "id": "ar-tablet",
+   "locale": "ar-SA"
+  },
+  {
+   "api": 33,
+   "brief": "German user. Long German words often break layouts; report truncation and overflow.",
+   "device": "pixel_6",
+   "font_scale": 1.0,
+   "id": "de-phone",
+   "locale": "de-DE"
+  },
+  {
+   "api": 32,
+   "brief": "French user. Report translation, truncation and layout problems.",
+   "device": "pixel_6",
+   "font_scale": 1.15,
+   "id": "fr-phone",
+   "locale": "fr-FR"
+  },
+  {
+   "api": 31,
+   "brief": "Spanish user on an older Android version. Report compatibility and layout problems.",
+   "device": "pixel_5",
+   "font_scale": 1.0,
+   "id": "es-phone",
+   "locale": "es-ES"
+  },
+  {
+   "api": 35,
+   "brief": "Arabic user in dark mode. Report unreadable text, wrong colors and contrast problems.",
+   "device": "pixel_8",
+   "font_scale": 1.0,
+   "id": "ar-dark",
+   "locale": "ar-EG"
+  },
+  {
+   "api": 35,
+   "brief": "Brand-new user with no guidance. Report confusing first-run flows and dead ends.",
+   "device": "pixel_8",
+   "font_scale": 1.0,
+   "id": "en-new-user",
+   "locale": "en-US"
+  },
+  {
+   "id": "ar-rtl-largefont-small",
+   "device": "pixel_4a",
+   "api": 31,
+   "locale": "ar-EG",
+   "font_scale": 1.3,
+   "brief": "Killer combo: Arabic RTL + large font + small screen. Report clipping, overlap, unreachable actions."
+  },
+  {
+   "id": "ar-rtl-keyboard",
+   "device": "pixel_6a",
+   "api": 33,
+   "locale": "ar-EG",
+   "font_scale": 1.15,
+   "brief": "Arabic RTL with keyboard open on forms. Report fields hidden behind keyboard and bidi text problems."
+  },
+  {
+   "id": "en-huge-font",
+   "device": "pixel_6a",
+   "api": 34,
+   "locale": "en-US",
+   "font_scale": 2.0,
+   "brief": "Maximum font scale. Report any text that clips, overlaps or pushes actions off-screen."
+  },
+  {
+   "id": "ar-dark-largefont",
+   "device": "pixel_7",
+   "api": 34,
+   "locale": "ar-SA",
+   "font_scale": 1.3,
+   "brief": "Arabic RTL + dark mode + large font. Report contrast, clipping and overlap."
+  }
+ ]
+}
